@@ -36,9 +36,6 @@ SpellRecepieCard::SpellRecepieCard() {
 	textureId = pickable->textureId;
 }
 
-void SpellRecepieCard::RenderContent(Vector2 offset, Vector2 cellSize,
-									 TextureManager &tm) {}
-
 std::string SpellRecepieCard::GetTopText() const {
 	return name;
 }

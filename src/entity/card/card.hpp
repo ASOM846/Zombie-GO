@@ -38,7 +38,7 @@ class Card {
 
   protected:
 	virtual void RenderContent(Vector2 offset, Vector2 cellSize,
-							   TextureManager &tm) = 0;
+							   TextureManager &tm) const {};
 
   public:
 	virtual InteractionResult Interact(PlayerCard &player) = 0;

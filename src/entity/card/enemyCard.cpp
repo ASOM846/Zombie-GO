@@ -25,9 +25,6 @@ EnemyCard::EnemyCard() {
 	textureId = GetRandomTexture();
 }
 
-void EnemyCard::RenderContent(Vector2 offset, Vector2 cellSize,
-							  TextureManager &tm) {}
-
 std::string EnemyCard::GetTopText() const {
 	return {name};
 }

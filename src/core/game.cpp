@@ -6,7 +6,6 @@
 #include <raymath.h>
 
 // TODO:
-// Enemies nie umierają jak na przykład przez molotow zpadnie im hp do 0
 //
 
 void Game::Init() {
@@ -29,8 +28,7 @@ void Game::Reset() {
 	currentState = GameState::BOARD;
 	spellPage.Reset();
 	board.Reset();
-	// actionsToTake = GetRandomValue(20, 50);
-	actionsToTake = 15;
+	actionsToTake = GetRandomValue(13, 25);
 	actionsTaken = 0;
 }
 

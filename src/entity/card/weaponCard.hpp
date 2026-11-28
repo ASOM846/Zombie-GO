@@ -7,9 +7,6 @@ class MeleWeaponCard : public Card {
 	MeleWeaponCard();
 	~MeleWeaponCard() override = default;
 
-	void RenderContent(Vector2 offset, Vector2 cellSize,
-					   TextureManager &tm) override;
-
 	[[nodiscard]] std::string GetTopText() const override;
 	[[nodiscard]] std::string GetBottomText() const override;
 

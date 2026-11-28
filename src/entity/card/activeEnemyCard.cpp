@@ -24,9 +24,6 @@ ActiveEnemyCard::ActiveEnemyCard() {
 	toAttackCounter = 0;
 }
 
-void ActiveEnemyCard::RenderContent(Vector2 offset, Vector2 cellSize,
-									TextureManager &tm) {}
-
 std::string ActiveEnemyCard::GetTopText() const {
 	return {name};
 }

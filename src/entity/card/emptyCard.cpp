@@ -7,9 +7,6 @@ EmptyCard::EmptyCard() {
 	textureId = TextureId::NONE;
 }
 
-void EmptyCard::RenderContent(Vector2 position, Vector2 cellSize,
-							  TextureManager &tm) {}
-
 std::string EmptyCard::GetTopText() const {
 	return name;
 }

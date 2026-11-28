@@ -7,9 +7,6 @@ TrapCard::TrapCard() {
 	textureId = TextureId::TRAP_0;
 }
 
-void TrapCard::RenderContent(Vector2 offset, Vector2 cellSize,
-							 TextureManager &tm) {}
-
 std::string TrapCard::GetTopText() const {
 	return name;
 }

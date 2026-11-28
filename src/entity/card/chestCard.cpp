@@ -7,9 +7,6 @@ ChestCard::ChestCard() {
 	textureId = TextureId::CRATE_0;
 }
 
-void ChestCard::RenderContent(Vector2 offset, Vector2 cellSize,
-							  TextureManager &tm) {}
-
 std::string ChestCard::GetTopText() const {
 	return name;
 }

@@ -18,9 +18,6 @@ PlayerCard::PlayerCard() {
 	textureId = TextureId::KNIGHT;
 }
 
-void PlayerCard::RenderContent(Vector2 offset, Vector2 cellSize,
-							   TextureManager &tm) {}
-
 std::string PlayerCard::GetTopText() const {
 	if (currentWeapon) {
 		return {name + " " + std::to_string(hp) + "/" + std::to_string(maxHp)};

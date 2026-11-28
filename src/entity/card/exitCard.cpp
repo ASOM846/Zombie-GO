@@ -6,9 +6,6 @@ ExitCard::ExitCard() {
 	textureId = TextureId::DOOR_0;
 }
 
-void ExitCard::RenderContent(Vector2 position, Vector2 cellSize,
-							 TextureManager &tm) {}
-
 std::string ExitCard::GetTopText() const {
 	return name;
 }

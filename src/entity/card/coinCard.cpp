@@ -14,9 +14,6 @@ CoinCard::CoinCard(int p_value) {
 	textureId = TextureId::COIN_0;
 }
 
-void CoinCard::RenderContent(Vector2 offset, Vector2 cellSize,
-							 TextureManager &tm) {}
-
 std::string CoinCard::GetTopText() const {
 	return name;
 }

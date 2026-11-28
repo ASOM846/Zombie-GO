@@ -8,9 +8,6 @@ class CoinCard : public Card {
 	CoinCard(int value);
 	~CoinCard() override = default;
 
-	void RenderContent(Vector2 position, Vector2 cellSize,
-					   TextureManager &tm) override;
-
 	[[nodiscard]] std::string GetTopText() const override;
 	[[nodiscard]] std::string GetBottomText() const override;
 

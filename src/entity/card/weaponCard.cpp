@@ -34,9 +34,6 @@ MeleWeaponCard::MeleWeaponCard() {
 	currentDurability = maxDurability;
 }
 
-void MeleWeaponCard::RenderContent(Vector2 offset, Vector2 cellSize,
-								   TextureManager &tm) {}
-
 std::string MeleWeaponCard::GetTopText() const {
 	return name;
 }
