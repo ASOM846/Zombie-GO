@@ -135,34 +135,38 @@ inline void DrawCardBase(float centerX, float centerY, Vector2 position,
 			 std::max(1, static_cast<int>(valueFontSize * s)), textColor);
 
 	// Card artwork – dopasowanie tekstury z zachowaniem proporcji
-	const Texture2D &texture = tm.get(card.textureId);
 
-	const float texturePadding = 12.0f * userFontScale;
-	const float textureGap = 8.0F * userFontScale;
+	if (card.textureId != TextureId::NONE) {
+		const Texture2D &texture = tm.get(card.textureId);
 
-	const float availableWidth = width - texturePadding * 2.0f;
-	const float availableHeight = bottomSepY - topSepY - textureGap * 2.0f;
+		const float texturePadding = 12.0f * userFontScale;
+		const float textureGap = 8.0F * userFontScale;
 
-	// Skala dopasowująca teksturę do dostępnego obszaru
-	const float scaleX = availableWidth / texture.width;
-	const float scaleY = availableHeight / texture.height;
-	const float textureScale = std::min(scaleX, scaleY);
+		const float availableWidth = width - texturePadding * 2.0f;
+		const float availableHeight = bottomSepY - topSepY - textureGap * 2.0f;
 
-	// Końcowe wymiary tekstury
-	const float drawWidth = texture.width * textureScale;
-	const float drawHeight = texture.height * textureScale;
+		// Skala dopasowująca teksturę do dostępnego obszaru
+		const float scaleX = availableWidth / texture.width;
+		const float scaleY = availableHeight / texture.height;
+		const float textureScale = std::min(scaleX, scaleY);
 
-	// Wyśrodkowanie tekstury między separatorami
-	const float drawX = centerX - drawWidth / 2.0f;
-	const float drawY = topSepY + 8.0f + (availableHeight - drawHeight) / 2.0f;
+		// Końcowe wymiary tekstury
+		const float drawWidth = texture.width * textureScale;
+		const float drawHeight = texture.height * textureScale;
 
-	Rectangle source = {0.0f, 0.0f, static_cast<float>(texture.width),
-						static_cast<float>(texture.height)};
+		// Wyśrodkowanie tekstury między separatorami
+		const float drawX = centerX - drawWidth / 2.0f;
+		const float drawY =
+			topSepY + 8.0f + (availableHeight - drawHeight) / 2.0f;
 
-	Rectangle dest = {transform(drawX, drawY).x, transform(drawX, drawY).y,
-					  drawWidth * s, drawHeight * s};
+		Rectangle source = {0.0f, 0.0f, static_cast<float>(texture.width),
+							static_cast<float>(texture.height)};
 
-	DrawTexturePro(texture, source, dest, {0.0f, 0.0f}, 0.0f, RAYWHITE);
+		Rectangle dest = {transform(drawX, drawY).x, transform(drawX, drawY).y,
+						  drawWidth * s, drawHeight * s};
+
+		DrawTexturePro(texture, source, dest, {0.0f, 0.0f}, 0.0f, RAYWHITE);
+	}
 
 	if (auto *playerCard = dynamic_cast<PlayerCard *>(&card)) {
 		if (playerCard->currentWeapon) {

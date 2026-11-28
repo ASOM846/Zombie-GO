@@ -225,6 +225,7 @@ void Game::UpdateTargettingState() {
 
 				if (it != spells.end()) {
 					spells.erase(it);
+					wasActionTaken = true;
 				}
 			}
 

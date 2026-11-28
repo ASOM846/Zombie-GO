@@ -1,6 +1,7 @@
 #include "activeEnemyCard.hpp"
 #include "card.hpp"
 #include "coinCard.hpp"
+#include "emptyCard.hpp"
 #include "playerCard.hpp"
 #include <raylib.h>
 
@@ -82,6 +83,10 @@ InteractionResult ActiveEnemyCard::Interact(PlayerCard &player) {
 }
 
 InteractionResult ActiveEnemyCard::AutoAction(PlayerCard &player) {
+	if (hp <= 0) {
+		return {.replace = true, .replaceInto = std::make_shared<EmptyCard>()};
+	}
+
 	if (toAttackCounter >= turnsToAttack) {
 		player.TakeDamage(1);
 		toAttackCounter = 0;

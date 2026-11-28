@@ -6,6 +6,8 @@
 #include <unordered_map>
 
 enum class TextureId {
+	NONE,
+
 	KNIGHT,
 
 	BCG_0,

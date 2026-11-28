@@ -56,7 +56,15 @@ void Board::Update(ScreenShake &ss) {
 void Board::OnActionUpdate(ScreenShake &ss) {
 	for (int y = 0; y < boardY; y++) {
 		for (int x = 0; x < boardX; x++) {
-			board[y][x]->AutoAction(*GetPlayer());
+			InteractionResult result;
+			result = board[y][x]->AutoAction(*GetPlayer());
+
+			if ((result.replace == false) && (result.replaceInto == nullptr)) {
+			}
+
+			if ((result.replace == true) && (result.replaceInto != nullptr)) {
+				board[y][x] = result.replaceInto;
+			}
 		}
 	}
 }

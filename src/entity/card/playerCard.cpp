@@ -65,5 +65,5 @@ void PlayerCard::CollectCoin(int value) {
 void PlayerCard::Heal(int amount) {
 	hp += amount;
 
-	hp = std::max(hp, maxHp);
+	hp = std::min(hp, maxHp);
 }

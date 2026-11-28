@@ -1,5 +1,4 @@
 #include "trapCard.hpp"
-#include "card.hpp"
 #include "playerCard.hpp"
 
 TrapCard::TrapCard() {

@@ -14,6 +14,7 @@ class EnemyCard : public Card {
 	[[nodiscard]] std::string GetBottomText() const override;
 
 	InteractionResult Interact(PlayerCard &player) override;
+	InteractionResult AutoAction(PlayerCard &player) override;
 
 	Color color;
 };

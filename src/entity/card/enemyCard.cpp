@@ -1,6 +1,7 @@
 #include "enemyCard.hpp"
 #include "card.hpp"
 #include "coinCard.hpp"
+#include "emptyCard.hpp"
 #include "playerCard.hpp"
 #include <memory>
 #include <raylib.h>
@@ -68,4 +69,12 @@ InteractionResult EnemyCard::Interact(PlayerCard &player) {
 
 	return {.replace = true,
 			.replaceInto = std::make_shared<CoinCard>(startHp)};
+}
+
+InteractionResult EnemyCard::AutoAction(PlayerCard &player) {
+	if (hp <= 0) {
+		return {.replace = true, .replaceInto = std::make_shared<EmptyCard>()};
+	}
+
+	return {.replace = false, .replaceInto = nullptr};
 }
