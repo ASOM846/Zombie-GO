@@ -6,6 +6,7 @@
 #include <raymath.h>
 
 // TODO:
+// Implement complete GAME OVER and RESTRT AFTER LOSE
 //
 
 void Game::Init() {

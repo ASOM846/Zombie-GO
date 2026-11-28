@@ -15,8 +15,8 @@ class PlayerCard : public Card {
 	[[nodiscard]] std::string GetTopText() const override;
 	[[nodiscard]] std::string GetBottomText() const override;
 
-	[[nodiscard]] int GetMaxCounterLength() const;
-	[[nodiscard]] int GetCurrentCounterLenght() const;
+	[[nodiscard]] int GetMaxCounterLength() const override;
+	[[nodiscard]] int GetCurrentCounterLenght() const override;
 
 	InteractionResult Interact(PlayerCard &player) override;
 

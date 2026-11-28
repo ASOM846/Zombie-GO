@@ -14,15 +14,13 @@ void Pickable::Render(Vector2 position, Vector2 size, TextureManager &tm) {
 }
 
 MedkidPickable::MedkidPickable() {
-	healAmount = 5;
-	name = "MEDKIT 5";
+	healAmount = GetRandomValue(MIN_HEAL_AMOUNT, MAX_HEAL_AMOUNT);
+	name = {"MEDKIT " + std::to_string(healAmount)};
 	highlightColor = {105, 130, 65, 180};
 	textureId = TextureId::MEDKIT_0;
 }
 
-void MedkidPickable::RenderContent(Vector2 offset, Vector2 size) {
-	DrawText("MEDKIT 5", offset.x + 10, offset.y + 10, 20, RED);
-}
+void MedkidPickable::RenderContent(Vector2 offset, Vector2 size) {}
 
 bool MedkidPickable::Interact(std::shared_ptr<Card> target) {
 
@@ -43,15 +41,13 @@ bool MedkidPickable::ShouldHighlight(std::shared_ptr<Card> &target) {
 }
 
 MolotowPickable::MolotowPickable() {
-	damageAmount = 5;
-	name = "MOLOTOW 5";
+	damageAmount = GetRandomValue(MIN_DAMAGE_AMOUNT, MAX_DAMAGE_AMOUNT);
+	name = {"MOLOTOW " + std::to_string(damageAmount)};
 	highlightColor = {135, 65, 65, 180};
 	textureId = TextureId::MOLOTOW_0;
 }
 
-void MolotowPickable::RenderContent(Vector2 offset, Vector2 size) {
-	DrawText("DAMAGE  5", offset.x + 10, offset.y + 10, 20, RED);
-}
+void MolotowPickable::RenderContent(Vector2 offset, Vector2 size) {}
 
 bool MolotowPickable::Interact(std::shared_ptr<Card> target) {
 	if (auto enemyTarget = std::dynamic_pointer_cast<EnemyCard>(target)) {

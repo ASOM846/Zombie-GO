@@ -38,6 +38,9 @@ class MedkidPickable : public Pickable {
 	bool Interact(std::shared_ptr<Card> target) override;
 	bool ShouldHighlight(std::shared_ptr<Card> &target) override;
 
+	static constexpr int MIN_HEAL_AMOUNT{2};
+	static constexpr int MAX_HEAL_AMOUNT{10};
+
 	int healAmount;
 };
 
@@ -50,6 +53,9 @@ class MolotowPickable : public Pickable {
 
 	bool Interact(std::shared_ptr<Card> target) override;
 	bool ShouldHighlight(std::shared_ptr<Card> &target) override;
+
+	static constexpr int MIN_DAMAGE_AMOUNT{2};
+	static constexpr int MAX_DAMAGE_AMOUNT{10};
 
 	int damageAmount;
 };
