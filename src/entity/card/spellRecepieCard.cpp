@@ -12,7 +12,7 @@ SpellRecepieCard::SpellRecepieCard() {
 	auto GetRandomSpell = []() {
 		std::vector<std::pair<int, std::function<std::shared_ptr<Pickable>()>>>
 			weightedPool = {
-				{10, []() { return std::make_shared<MedkidPickable>(); }},
+				{10, []() { return std::make_shared<MedkitPickable>(); }},
 				{10, []() { return std::make_shared<MolotowPickable>(); }}};
 
 		int totalWeight = 0;

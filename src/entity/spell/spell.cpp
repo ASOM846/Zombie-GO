@@ -13,16 +13,16 @@ void Pickable::Render(Vector2 position, Vector2 size, TextureManager &tm) {
 	RenderContent(position, size);
 }
 
-MedkidPickable::MedkidPickable() {
+MedkitPickable::MedkitPickable() {
 	healAmount = GetRandomValue(MIN_HEAL_AMOUNT, MAX_HEAL_AMOUNT);
 	name = {"MEDKIT " + std::to_string(healAmount)};
 	highlightColor = {105, 130, 65, 180};
 	textureId = TextureId::MEDKIT_0;
 }
 
-void MedkidPickable::RenderContent(Vector2 offset, Vector2 size) {}
+void MedkitPickable::RenderContent(Vector2 offset, Vector2 size) {}
 
-bool MedkidPickable::Interact(std::shared_ptr<Card> target) {
+bool MedkitPickable::Interact(std::shared_ptr<Card> target) {
 
 	if (auto playerTarget = std::dynamic_pointer_cast<PlayerCard>(target)) {
 		playerTarget->Heal(healAmount);
@@ -32,7 +32,7 @@ bool MedkidPickable::Interact(std::shared_ptr<Card> target) {
 	return false;
 }
 
-bool MedkidPickable::ShouldHighlight(std::shared_ptr<Card> &target) {
+bool MedkitPickable::ShouldHighlight(std::shared_ptr<Card> &target) {
 	if (auto playerTarget = std::dynamic_pointer_cast<PlayerCard>(target)) {
 		return true;
 	}

@@ -2,8 +2,6 @@
 
 #include <raylib.h>
 
-#include "../entity/card/exitCard.hpp"
-#include "../graphics/floatingText.hpp"
 #include "../graphics/screenShake.hpp"
 #include "../textureManager.hpp"
 #include "board.hpp"
@@ -16,6 +14,8 @@ enum class GameState {
 	BOARD,
 	SPELLS,
 	TARGETTING,
+
+	LOST,
 
 	RETURN_TO_MENU,
 };
@@ -41,6 +41,7 @@ class Game {
 	void UpdateBoardState();
 	void UpdatePickablesState();
 	void UpdateTargettingState();
+	void UpdateLostState();
 
 	GameState currentState;
 
@@ -52,6 +53,7 @@ class Game {
 
 	Button spellsButton;
 	Button goBackButton;
+	Button returnToMenuButton;
 
 	std::shared_ptr<Pickable> selectedSpell{nullptr};
 
@@ -63,4 +65,6 @@ class Game {
 
 	int actionsToTake;
 	int actionsTaken;
+
+	int roomsCleared;
 };

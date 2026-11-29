@@ -28,10 +28,10 @@ class Pickable {
 	TextureId textureId;
 };
 
-class MedkidPickable : public Pickable {
+class MedkitPickable : public Pickable {
   public:
-	MedkidPickable();
-	~MedkidPickable() override = default;
+	MedkitPickable();
+	~MedkitPickable() override = default;
 
 	void RenderContent(Vector2 offset, Vector2 size) override;
 

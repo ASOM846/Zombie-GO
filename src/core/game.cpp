@@ -1,4 +1,6 @@
 #include "game.hpp"
+#include "../entity/card/exitCard.hpp"
+#include "../graphics/floatingText.hpp"
 #include "board.hpp"
 #include <algorithm>
 #include <memory>
@@ -19,6 +21,7 @@ void Game::Init() {
 
 	spellsButton.text = "SPELLS";
 	goBackButton.text = "<";
+	returnToMenuButton.text = "RETURN TO MENU";
 
 	UpdateButtonPos();
 
@@ -31,6 +34,7 @@ void Game::Reset() {
 	board.Reset();
 	actionsToTake = GetRandomValue(13, 25);
 	actionsTaken = 0;
+	roomsCleared = 0;
 }
 
 void Game::Update() {
@@ -51,12 +55,14 @@ void Game::Update() {
 		wasActionTaken = false;
 	}
 
-	if (spellsButton.IsClicked(GetMousePosition())) {
+	if (spellsButton.IsClicked(GetMousePosition()) &&
+		currentState != GameState::LOST) {
 		currentState == GameState::SPELLS ? currentState = GameState::BOARD
 										  : currentState = GameState::SPELLS;
 	}
 
-	if (goBackButton.IsClicked(GetMousePosition())) {
+	if (goBackButton.IsClicked(GetMousePosition()) &&
+		currentState != GameState::LOST) {
 		currentState = GameState::RETURN_TO_MENU;
 	}
 
@@ -72,6 +78,9 @@ void Game::Update() {
 		break;
 	case GameState::TARGETTING:
 		UpdateTargettingState();
+		break;
+	case GameState::LOST:
+		UpdateLostState();
 		break;
 	case GameState::RETURN_TO_MENU:
 		break;
@@ -110,7 +119,7 @@ void Game::Render() {
 	DrawText(std::to_string(board.GetPlayer()->coins).c_str(),
 			 GetScreenWidth() / 2, 40, 45, DARKGREEN);
 
-	if (board.GetPlayer()->hp <= 0) {
+	if (currentState == GameState::LOST) {
 		RenderLose();
 	}
 
@@ -118,26 +127,44 @@ void Game::Render() {
 }
 
 void Game::RenderLose() {
-	const float rectangleHeight{100};
+	const float rectangleHeight{150};
 	Vector2 recPos{0, (GetScreenHeight() - rectangleHeight) / 2};
 
 	DrawRectangleV(recPos,
 				   {static_cast<float>(GetScreenWidth()), rectangleHeight},
 				   ColorAlpha(BLACK, 0.5));
 
-	std::string text{"GAME LOST"};
+	std::string mainText{"GAME LOST"};
+	std::string scoreText{
+		"SCORE:  " + std::to_string(board.GetPlayer()->coins) +
+		"  ROOMS CLEARED:  " + std::to_string(roomsCleared)};
 
 	int fontSize = 60;
 	int spacing = 4;
 
-	Vector2 textSize =
-		MeasureTextEx(GetFontDefault(), text.c_str(), fontSize, spacing);
+	Vector2 mainTextSize =
+		MeasureTextEx(GetFontDefault(), mainText.c_str(), fontSize, spacing);
 
-	Vector2 finalPos{{(GetScreenWidth() - textSize.x) / 2},
-					 {(GetScreenHeight() - textSize.y) / 2}};
+	Vector2 mainFinalPos{{(GetScreenWidth() - mainTextSize.x) / 2},
+						 {(GetScreenHeight() - mainTextSize.y) / 2}};
 
-	DrawTextEx(GetFontDefault(), text.c_str(), finalPos, fontSize, spacing,
-			   RED);
+	DrawTextEx(GetFontDefault(), mainText.c_str(), mainFinalPos, fontSize,
+			   spacing, RED);
+
+	int scoreFontSize = 30;
+
+	Vector2 scoreTextSize = MeasureTextEx(GetFontDefault(), scoreText.c_str(),
+										  scoreFontSize, spacing);
+
+	Vector2 scoreFinalPos{
+		{(GetScreenWidth() - scoreTextSize.x) / 2},
+		{static_cast<float>((GetScreenHeight() - scoreTextSize.y) / 2 +
+							scoreTextSize.y * 1.5)}};
+
+	DrawTextEx(GetFontDefault(), scoreText.c_str(), scoreFinalPos,
+			   scoreFontSize, spacing, BLUE);
+
+	returnToMenuButton.Draw(GetFontDefault());
 }
 
 void Game::UpdateButtonPos() {
@@ -154,6 +181,12 @@ void Game::UpdateButtonPos() {
 		.x = static_cast<float>(GetScreenWidth() / 2 - btnWidth - btnWidth / 2 -
 								board.GetSpacing()),
 		.y = static_cast<float>(GetScreenHeight() - 40 - btnHeight),
+		.width = static_cast<float>(btnWidth),
+		.height = static_cast<float>(btnHeight)};
+
+	returnToMenuButton.rect = {
+		.x = static_cast<float>(GetScreenWidth() / 2 - btnWidth / 2),
+		.y = static_cast<float>(GetScreenHeight() / 2 + btnHeight * 2.0),
 		.width = static_cast<float>(btnWidth),
 		.height = static_cast<float>(btnHeight)};
 }
@@ -189,10 +222,15 @@ void Game::UpdateBoardState() {
 
 			if (actionResult.event == GameEvent::ADVANCE_ROOM) {
 				board.AdvanceRoom();
+				roomsCleared++;
 			}
 
 			screenShake.trigger();
 		}
+	}
+
+	if (board.GetPlayer()->hp <= 0) {
+		currentState = GameState::LOST;
 	}
 }
 
@@ -232,4 +270,11 @@ void Game::UpdateTargettingState() {
 			selectedSpell = nullptr;
 		}
 	}
+}
+
+void Game::UpdateLostState() {
+	if (returnToMenuButton.IsClicked(GetMousePosition())) {
+		currentState = GameState::RETURN_TO_MENU;
+	}
+	returnToMenuButton.Update(GetMousePosition());
 }
