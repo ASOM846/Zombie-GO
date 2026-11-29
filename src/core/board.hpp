@@ -45,6 +45,8 @@ class Board {
 
 	Vector2 GetPlayerPos();
 
+	Vector2 GetRandomBoardDimentions();
+
 	std::shared_ptr<Card> GetCardToSpawn();
 	std::shared_ptr<Card> GetRandomCard();
 
@@ -54,8 +56,14 @@ class Board {
 
 	Rectangle touchRec{};
 
-	const int boardY = 3;
-	const int boardX = 3;
+	static constexpr int maxBoardWidth{4};
+	static constexpr int maxBoardHeight{4};
+
+	static constexpr int minBoardWidth{2};
+	static constexpr int minBoardHeight{2};
+
+	int boardY = 3;
+	int boardX = 3;
 
 	int maxCellWidth;
 

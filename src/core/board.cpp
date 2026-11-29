@@ -18,12 +18,16 @@
 #include <raymath.h>
 
 void Board::Init() {
-	board.resize(boardY, std::vector<std::shared_ptr<Card>>(boardX));
 	Reset();
 }
 
 void Board::Reset() {
 	cardsSpawnQueue.clear();
+
+	boardY = GetRandomBoardDimentions().y;
+	boardX = GetRandomBoardDimentions().x;
+
+	board.resize(boardY, std::vector<std::shared_ptr<Card>>(boardX));
 
 	for (int y = 0; y < boardY; y++) {
 		for (int x = 0; x < boardX; x++) {
@@ -191,21 +195,39 @@ void Board::SpawnCard(const std::shared_ptr<Card> &cardToSpawn) {
 }
 
 void Board::AdvanceRoom() {
-	Vector2 playerPos = GetPlayerPos();
+	std::shared_ptr<PlayerCard> player = GetPlayer();
+	if (!player) {
+		player = std::make_shared<PlayerCard>();
+	}
 
-	int newPlayerX = std::floor(static_cast<float>(boardX / 2));
-	int newPlayerY = std::floor(static_cast<float>(boardY / 2));
+	Vector2 dims = GetRandomBoardDimentions();
+	int newBoardX = static_cast<int>(dims.x);
+	int newBoardY = static_cast<int>(dims.y);
 
-	board[newPlayerY][newPlayerX] = board[playerPos.y][playerPos.x];
+	if (newBoardX < 1)
+		newBoardX = 1;
+	if (newBoardY < 1)
+		newBoardY = 1;
 
-	for (int y = 0; y < boardY; y++) {
-		for (int x = 0; x < boardX; x++) {
-			if (x == newPlayerX && y == newPlayerY)
-				continue;
+	std::vector<std::vector<std::shared_ptr<Card>>> newBoard(
+		newBoardY, std::vector<std::shared_ptr<Card>>(newBoardX, nullptr));
 
-			board[y][x] = GetCardToSpawn();
+	int newPlayerX = newBoardX / 2;
+	int newPlayerY = newBoardY / 2;
+
+	for (int y = 0; y < newBoardY; y++) {
+		for (int x = 0; x < newBoardX; x++) {
+			if (x == newPlayerX && y == newPlayerY) {
+				newBoard[y][x] = player;
+			} else {
+				newBoard[y][x] = GetCardToSpawn();
+			}
 		}
 	}
+
+	boardX = newBoardX;
+	boardY = newBoardY;
+	board = std::move(newBoard);
 }
 
 std::shared_ptr<PlayerCard> Board::GetPlayer() {
@@ -230,6 +252,11 @@ Vector2 Board::GetPlayerPos() {
 	}
 
 	return playerPos;
+}
+
+Vector2 Board::GetRandomBoardDimentions() {
+	return {static_cast<float>(GetRandomValue(minBoardWidth, maxBoardWidth)),
+			static_cast<float>(GetRandomValue(minBoardHeight, maxBoardHeight))};
 }
 
 std::shared_ptr<Card> Board::GetCellAtPosition(Vector2 posistion) {
