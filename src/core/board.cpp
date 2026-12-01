@@ -24,10 +24,11 @@ void Board::Init() {
 void Board::Reset() {
 	cardsSpawnQueue.clear();
 
-	boardY = GetRandomBoardDimentions().y;
-	boardX = GetRandomBoardDimentions().x;
+	boardY = static_cast<int>(GetRandomBoardDimentions().y);
+	boardX = static_cast<int>(GetRandomBoardDimentions().x);
 
-	board.resize(boardY, std::vector<std::shared_ptr<Card>>(boardX));
+	board.clear();
+	board.assign(boardY, std::vector<std::shared_ptr<Card>>(boardX));
 
 	for (int y = 0; y < boardY; y++) {
 		for (int x = 0; x < boardX; x++) {
@@ -35,7 +36,9 @@ void Board::Reset() {
 		}
 	}
 
-	board[1][1] = std::make_shared<PlayerCard>();
+	if (boardY > 1 && boardX > 1) {
+		board[1][1] = std::make_shared<PlayerCard>();
+	}
 }
 
 void Board::Update(ScreenShake &ss) {
