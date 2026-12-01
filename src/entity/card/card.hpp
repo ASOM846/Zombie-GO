@@ -2,6 +2,7 @@
 
 #include "../../textureManager.hpp"
 
+#include <cstdint>
 #include <memory>
 #include <raylib.h>
 #include <string>
@@ -12,7 +13,7 @@ class PlayerCard;
 class SwordCard;
 class Card;
 
-enum class GameEvent {
+enum class GameEvent : uint8_t {
 	NONE,
 	ADVANCE_ROOM,
 	BOMB_EXPLOSION

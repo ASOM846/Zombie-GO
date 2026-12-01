@@ -9,6 +9,7 @@
 
 // TODO:
 // Implement complete GAME OVER and RESTRT AFTER LOSE
+// Add damage multiplicator and potions like double damage, poision etc.
 //
 
 void Game::Init() {
@@ -35,6 +36,8 @@ void Game::Reset() {
 	actionsToTake = GetRandomValue(13, 25);
 	actionsTaken = 0;
 	roomsCleared = 0;
+
+	wasActionTaken = false;
 }
 
 void Game::Update() {
