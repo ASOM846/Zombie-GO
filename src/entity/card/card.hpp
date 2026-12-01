@@ -14,7 +14,8 @@ class Card;
 
 enum class GameEvent {
 	NONE,
-	ADVANCE_ROOM
+	ADVANCE_ROOM,
+	BOMB_EXPLOSION
 };
 
 struct InteractionResult {
@@ -62,7 +63,7 @@ class Card {
 	float scale = 0.0F;
 	bool isSpawning = true;
 
-	int hp;
+	int hp = 1;
 
 	std::string name;
 

@@ -1,7 +1,9 @@
 #include "board.hpp"
 #include "../entity/card/activeEnemyCard.hpp"
+#include "../entity/card/bombCard.hpp"
 #include "../entity/card/chestCard.hpp"
 #include "../entity/card/coinCard.hpp"
+#include "../entity/card/emptyCard.hpp"
 #include "../entity/card/enemyCard.hpp"
 #include "../entity/card/playerCard.hpp"
 #include "../entity/card/spellRecepieCard.hpp"
@@ -44,6 +46,9 @@ void Board::Reset() {
 void Board::Update(ScreenShake &ss) {
 	float dt = GetFrameTime();
 
+	if (IsKeyPressed(KEY_SPACE))
+		cardsSpawnQueue.push_back(std::make_shared<BombCard>());
+
 	Vector2 cellSize = {static_cast<float>(gfx::cellWidth),
 						static_cast<float>(gfx::cellHeight)};
 
@@ -64,13 +69,40 @@ void Board::OnActionUpdate(ScreenShake &ss) {
 	for (int y = 0; y < boardY; y++) {
 		for (int x = 0; x < boardX; x++) {
 			InteractionResult result;
+			auto &currentCard = board[y][x];
 			result = board[y][x]->AutoAction(*GetPlayer());
 
 			if ((result.replace == false) && (result.replaceInto == nullptr)) {
 			}
 
+			if (result.event == GameEvent::BOMB_EXPLOSION) {
+				if (auto bomb =
+						std::dynamic_pointer_cast<BombCard>(currentCard)) {
+					const int dmg = bomb->damage;
+					for (int col = 0; col < boardX; col++) {
+						if (board[y][col]) {
+							board[y][col]->TakeDamage(dmg);
+						}
+					}
+					ss.trigger();
+				}
+			}
+
 			if ((result.replace == true) && (result.replaceInto != nullptr)) {
 				board[y][x] = result.replaceInto;
+			}
+		}
+	}
+}
+
+void Board::RemoveDeadEntities() {
+	for (int y = 0; y < boardY; y++) {
+		for (int x = 0; x < boardX; x++) {
+			auto &current = board[y][x];
+			if (current != std::dynamic_pointer_cast<PlayerCard>(current)) {
+				if (current->hp <= 0) {
+					board[y][x] = std::make_shared<EmptyCard>();
+				}
 			}
 		}
 	}
@@ -310,6 +342,7 @@ std::shared_ptr<Card> Board::GetRandomCard() {
 			{10, []() { return std::make_shared<ActiveEnemyCard>(); }},
 			{15, []() { return std::make_shared<SpellRecepieCard>(); }},
 			{10, []() { return std::make_shared<ChestCard>(); }},
+			{10, []() { return std::make_shared<BombCard>(); }},
 			{15, []() { return std::make_shared<MeleWeaponCard>(); }}};
 
 	int totalWeight = 0;

@@ -16,6 +16,8 @@ enum class TextureId {
 
 	DOOR_0,
 
+	BOMB_0,
+
 	TRAP_0,
 
 	MOLOTOW_0,
@@ -70,6 +72,8 @@ class TextureManager {
 		load(TextureId::VIGNETTE_0, "assets/vignette0.png");
 
 		load(TextureId::DOOR_0, "assets/door0.png");
+
+		load(TextureId::BOMB_0, "assets/bomb0.png");
 
 		load(TextureId::TRAP_0, "assets/trap0.png");
 

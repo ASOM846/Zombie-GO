@@ -226,6 +226,8 @@ void Game::UpdateBoardState() {
 			}
 
 			screenShake.trigger();
+
+			board.RemoveDeadEntities();
 		}
 	}
 

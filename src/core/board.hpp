@@ -23,6 +23,7 @@ class Board {
 
 	void Update(ScreenShake &ss);
 	void OnActionUpdate(ScreenShake &ss);
+	void RemoveDeadEntities();
 	void UpdateHighlights(std::shared_ptr<Pickable> selectedPickable);
 	void Render(TextureManager &tm);
 
